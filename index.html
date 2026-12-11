@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>dufs</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("dufs-color-mode");
+        if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="icon" type="image/x-icon" href="__ASSETS_PREFIX__favicon.ico">
+  <link rel="stylesheet" href="__ASSETS_PREFIX__theme.css">
+  <link rel="stylesheet" href="__ASSETS_PREFIX__vendor/hljs-github.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-header">
+        <svg class="oct" viewBox="0 0 16 16" width="16" height="16"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></svg>
+        <span>Files</span>
+      </div>
+      <div class="sb-search">
+        <svg class="oct" viewBox="0 0 16 16" width="16" height="16"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
+        <input id="treeFilter" type="text" placeholder="Go to file" autocomplete="off" spellcheck="false">
+      </div>
+      <nav class="tree" id="tree" aria-label="Files"></nav>
+    </aside>
+    <div class="divider" id="divider" role="separator" aria-orientation="vertical"></div>
+    <main class="main" id="main">
+      <div class="sticky-header">
+        <div class="path-row">
+          <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumbs"></nav>
+          <div class="path-actions" id="pathActions"></div>
+        </div>
+      </div>
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <input type="file" id="fileInput" multiple hidden>
+  <div class="uploads hidden" id="uploads"></div>
+  <div class="toast hidden" id="toast"></div>
+
+  <template id="index-data">__INDEX_DATA__</template>
+  <script>
+    window.DUFS_ASSETS = "__ASSETS_PREFIX__";
+    window.DUFS_PATH_PREFIX = "__PATH_PREFIX__";
+  </script>
+  <script type="module" src="__ASSETS_PREFIX__theme.js"></script>
+</body>
+</html>
